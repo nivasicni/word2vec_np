@@ -1,0 +1,35 @@
+defaults:
+  - _self_
+
+# Training hyperparameters (serialized in checkpoint .meta.json as TrainConfig)
+train:
+  model_type: cbow
+  dataset_name: ag_news
+  local_text_path: null
+
+  lowercase: true
+  min_count: 5
+  window_size: 2
+  embedding_dim: 50
+  num_negatives: 5
+  batch_size: 256
+  epochs: 2
+  learning_rate: 0.05
+  seed: 42
+
+  cbow_average: true
+  # Skip-gram only (CBOW always uses full windows)
+  skipgram_full_window_only: false
+
+  init_scale: 0.01
+  shuffle_examples_each_epoch: true
+
+# Paths without extension; writes STEM.npz + STEM.meta.json (see checkpoint module)
+checkpoint:
+  load: null
+  save: null
+
+# Keep project working directory (local_text_path, etc. stay relative to where you run)
+hydra:
+  job:
+    chdir: false
